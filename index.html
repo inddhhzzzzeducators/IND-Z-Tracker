@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10172a" />
+    <meta name="description" content="IND#Z Tracker - smart school and JEE study management" />
+    <title>IND#Z Tracker</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b67f1'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='34' font-family='Arial' font-weight='700' fill='white'%3EZ%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark">IND<span>#</span>Z</div>
+          <button class="icon-button sidebar-close" id="sidebarClose" aria-label="Close menu">&times;</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
+          <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
+          <button class="nav-item" data-view="tasks"><span class="nav-icon">✓</span><span>Tasks</span><b id="taskCount">0</b></button>
+          <button class="nav-item" data-view="subjects"><span class="nav-icon">◫</span><span>Subjects</span></button>
+          <button class="nav-item" data-view="timetable"><span class="nav-icon">▦</span><span>Timetable</span></button>
+          <button class="nav-item" data-view="analytics"><span class="nav-icon">⌁</span><span>Analytics</span></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+          <div class="profile">
+            <div class="avatar" id="profileAvatar">IN</div>
+            <div><strong id="profileName">IND#Z Student</strong><small>JEE + Boards</small></div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="icon-button menu-button" id="menuButton" aria-label="Open menu">☰</button>
+          <div>
+            <p class="eyebrow" id="todayLabel"></p>
+            <h1 id="viewTitle">Good morning</h1>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" id="themeButton" aria-label="Toggle theme">◐</button>
+            <button class="primary-button" id="quickAdd"><span>+</span> Add Task</button>
+          </div>
+        </header>
+
+        <section class="view active" id="dashboardView">
+          <div class="stats-grid">
+            <article class="stat-card blue"><div class="stat-icon">◷</div><div><span>Study time today</span><strong id="studyToday">0h 0m</strong><small id="studyChange">Start your first session</small></div></article>
+            <article class="stat-card green"><div class="stat-icon">✓</div><div><span>Tasks completed</span><strong id="tasksDone">0 / 0</strong><small id="taskProgress">No tasks yet</small></div></article>
+            <article class="stat-card orange"><div class="stat-icon">⚡</div><div><span>Current streak</span><strong id="streakCount">0 days</strong><small>Build consistency</small></div></article>
+            <article class="stat-card purple"><div class="stat-icon">◎</div><div><span>Weekly goal</span><strong id="weeklyPercent">0%</strong><small id="weeklyText">0 of 24 hours</small></div></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel today-panel">
+              <div class="panel-heading"><div><p class="eyebrow">Plan</p><h2>Today's tasks</h2></div><button class="text-button" data-go="tasks">View all</button></div>
+              <div class="task-list" id="todayTasks"></div>
+            </article>
+            <article class="panel focus-panel">
+              <div class="panel-heading"><div><p class="eyebrow">Focus</p><h2>Study session</h2></div></div>
+              <div class="timer-ring" id="timerRing"><div><strong id="timerText">25:00</strong><span id="timerStatus">Ready</span></div></div>
+              <div class="timer-actions"><button class="secondary-button" id="timerReset">Reset</button><button class="primary-button" id="timerToggle">Start</button></div>
+            </article>
+            <article class="panel progress-panel">
+              <div class="panel-heading"><div><p class="eyebrow">Learning</p><h2>Subject progress</h2></div></div>
+              <div id="subjectProgress"></div>
+            </article>
+            <article class="panel schedule-panel">
+              <div class="panel-heading"><div><p class="eyebrow">Schedule</p><h2>Up next</h2></div><button class="text-button" data-go="timetable">Timetable</button></div>
+              <div id="upNext"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="tasksView">
+          <div class="toolbar">
+            <div class="segmented" id="taskFilters"><button class="active" data-filter="all">All</button><button data-filter="active">Active</button><button data-filter="done">Completed</button></div>
+            <button class="primary-button" data-open-task>+ New task</button>
+          </div>
+          <article class="panel"><div class="task-list full" id="allTasks"></div></article>
+        </section>
+
+        <section class="view" id="subjectsView">
+          <div class="toolbar"><h2>Your subjects</h2><button class="primary-button" id="addSubject">+ Add subject</button></div>
+          <div class="subject-grid" id="subjectGrid"></div>
+        </section>
+
+        <section class="view" id="timetableView">
+          <div class="toolbar"><h2>Weekly timetable</h2><button class="primary-button" id="addSession">+ Add session</button></div>
+          <article class="panel"><div class="timetable" id="timetableGrid"></div></article>
+        </section>
+
+        <section class="view" id="analyticsView">
+          <div class="toolbar"><h2>Study analytics</h2><select id="analyticsRange"><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div>
+          <div class="dashboard-grid">
+            <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">Time</p><h2>Study hours</h2></div></div><div class="bar-chart" id="studyChart"></div></article>
+            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">Completion</p><h2>Task overview</h2></div></div><div class="completion-ring" id="completionRing"><strong id="completionValue">0%</strong></div></article>
+          </div>
+        </section>
+
+        <section class="view" id="settingsView">
+          <article class="panel settings-panel">
+            <h2>Profile & data</h2>
+            <div class="form-grid">
+              <label>Student name<input id="studentName" type="text" placeholder="Your name" /></label>
+              <label>Weekly study goal (hours)<input id="weeklyGoal" type="number" min="1" max="168" /></label>
+            </div>
+            <div class="data-actions"><button class="secondary-button" id="exportData">Export backup</button><label class="secondary-button" for="importData">Import backup</label><input id="importData" type="file" accept="application/json" hidden /></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-heading"><h2 id="modalTitle">Add task</h2><button class="icon-button" id="modalClose" aria-label="Close">&times;</button></div>
+        <form id="taskForm">
+          <label>Task name<input id="taskTitle" required maxlength="100" placeholder="e.g. Complete thermodynamics PYQs" /></label>
+          <div class="form-grid">
+            <label>Subject<select id="taskSubject"></select></label>
+            <label>Due date<input id="taskDate" type="date" /></label>
+          </div>
+          <div class="form-grid">
+            <label>Priority<select id="taskPriority"><option>Normal</option><option>High</option><option>Low</option></select></label>
+            <label>Duration (minutes)<input id="taskDuration" type="number" min="5" max="480" value="60" /></label>
+          </div>
+          <div class="modal-actions"><button type="button" class="secondary-button" id="modalCancel">Cancel</button><button type="submit" class="primary-button">Save task</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
